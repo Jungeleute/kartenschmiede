@@ -1,0 +1,6 @@
+Werkzeug für die Strategiekarten der Kartenschmiede
+Reihenfolge beim Laden im Browser: bmkit.js, ray.js, kit3.js, maps3.js, expo.js
+maps3.js  - Beschreibung aller Karten (Räume, Möbel, Türen, Treppen) in Metern
+kit3.js   - setzt die Beschreibung in Körper um
+ray.js    - berechnet das Bild
+lvAll('basar') rechnet alle Ebenen eines Ortes, expo() schreibt die Daten (Wände, Türen, Lichter) für kartenschmiede.html
