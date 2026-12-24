@@ -362,7 +362,7 @@ code{font-size:13px;overflow-wrap:anywhere}
   <button data-dev="laptop"><b>Laptop</b><span>Steuerung mit Maus und Tastatur: Mausrad zoomt, Ziehen verschiebt, Rechtsklick entfernt Lichtkreise, Tastenkürzel wie D (Dunkel) und K (Lichtkreis).</span></button>
   <button data-dev="tablet"><b>Tablet</b><span>Steuerung mit den Fingern: zwei Finger zoomen, ein Finger verschiebt, doppelt tippen zoomt hinein. Große Knöpfe und eigene Zoom-Tasten auf der Karte. Ein Tipp in einen Lichtkreis entfernt ihn.</span></button>
  </div>
- <small>Zwei Geräte: Öffne die Seite auf beiden Laptops – auf einem als Spielleitung, auf dem anderen als Spieler. Beide müssen angemeldet sein und die Seite sehen dürfen. Im selben Browser genügen zwei Fenster.</small>
+ <small id="rHint">Zwei Geräte: Öffne die Seite auf beiden Laptops – auf einem als Spielleitung, auf dem anderen als Spieler. Beide müssen angemeldet sein und die Seite sehen dürfen. Im selben Browser genügen zwei Fenster.</small>
 </div></div>
 <dialog id="dI" class="wide"><div id="iBody"></div><div class="row"><span class="sp"></span><button data-close class="pri">Schließen</button></div></dialog>
 
@@ -3104,6 +3104,8 @@ function applyLive(o){if(!isP()||!o||!o.view)return;lastIn=o;showPic(o.pic);cons
  {const s=o.shop;if(s&&typeof s==='object'&&Array.isArray(s.it)){SHOP={view,n:String(s.n||'').slice(0,60),own:String(s.own||'').slice(0,60),ow:String(s.ow||'').slice(0,20),d:String(s.d||'').slice(0,200),pf:typeof s.pf==='number'?s.pf:1,hg:String(s.hg||'').slice(0,80),tz:String(s.tz||'').slice(0,100),kf:String(s.kf||'').slice(0,100),it:s.it.slice(0,40).filter(Array.isArray).map(a=>[String(a[0]||'').slice(0,60),typeof a[1]==='number'?a[1]:String(a[1]||'').slice(0,30),String(a[2]||'').slice(0,60),a[3]?1:0,clamp(a[4]==null?2:a[4]|0,0,3)])}}else SHOP=null;const k=JSON.stringify(SHOP);if(k!==shopKey){shopKey=k;renderShop()}}
  if(Array.isArray(o.cam)&&o.cam.every(isFinite)){const W=cv.clientWidth,H=cv.clientHeight;cam={x:+o.cam[0],y:+o.cam[1],z:clamp(Math.min(W/Math.max(1,o.cam[2]),H/Math.max(1,o.cam[3])),.2,ZMAX)};fitMode=false}
  req()}
+// Ohne die Verbindung von Claude (z. B. auf GitHub Pages) folgt nur ein zweites Fenster desselben Browsers
+if(!window.claude&&$('rHint'))$('rHint').textContent='Zweiter Bildschirm: Öffne die Seite in einem zweiten Fenster desselben Browsers und wähle dort Spieler, zum Beispiel auf dem Beamer. Zwischen zwei Geräten wird hier nicht abgeglichen.';
 function drawSync(){const s=$('sync');if(!s)return;s.textContent=room&&!isP()?(peersN?`● ${peersN} Spieler verbunden`:'○ kein Spieler'):'';s.title=peersN?peersN+' Spielerbildschirm(e) verbunden':'Kein Spielerbildschirm verbunden';s.classList.toggle('ok',!!peersN)}
 (async()=>{const C=window.claude;if(!C||typeof C.use!=='function')return;try{room=await C.use('room')}catch(_){room=null}if(!room)return;
  room.on('live',m=>{if(isP()&&!m.sameTab&&m.data)inLive(m.data)},()=>{});
